@@ -8,7 +8,7 @@
     var isLocalDev = ['localhost', '127.0.0.1', ''].includes(location.hostname);
     if (isLocalDev) return;
     try { if (/[?&]no_ga=0/.test(location.search)) localStorage.removeItem('no_ga'); if (/[?&]no_ga=1/.test(location.search)) localStorage.setItem('no_ga', '1'); if (localStorage.getItem('no_ga') === '1') return; } catch (e) {}
-    var gaQ = new URLSearchParams(location.search); if (gaQ.get('obs') === '1' || gaQ.get('no_ga') === '1') return;
+    var gaQ = new URLSearchParams(location.search); if (gaQ.get('obs') === '1' || gaQ.get('panel') === '1' || gaQ.get('no_ga') === '1') return;
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
@@ -964,7 +964,9 @@
     var els = document.querySelectorAll('[role="status"], [role="alert"], [aria-live]');
     for (var i = 0; i < els.length; i++) {
       if (pro.contains(els[i]) || !els[i].offsetParent) continue;
-      if (/ください|できません|できませんでした|失敗|ありません|エラー/.test(els[i].textContent)) return true;
+      var tx = els[i].textContent;
+      // 「保存しました。…ください」のような成功の案内は失敗に数えない(2026-12-02、成功時に案内が出ていなかった)
+      if (/できません|できませんでした|失敗|エラー/.test(tx) || (/ください|ありません/.test(tx) && !/しました|完了/.test(tx))) return true;
     }
     return false;
   }
