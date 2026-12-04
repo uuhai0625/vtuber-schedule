@@ -293,6 +293,19 @@
     </div>
   </section>
 
+  <section class="card no-print" id="next-steps">
+    <h2>配信の画面に出すツール(OBS Studio用)</h2>
+    <p class="desc">スケジュールを告知したら、配信中の画面づくりにもどうぞ。どれもOBSのブラウザソースにURLを貼るだけで、無料版をブラウザで試せます(新しいタブで開きます)。</p>
+    <ol style="margin:.25rem 0 0;padding-left:1.5rem;">
+      <li><a href="https://uuhai0625.github.io/riseki-gamen/" target="_blank" rel="noopener" data-next="riseki-gamen" style="display:inline-flex;align-items:center;min-height:44px;">離席画面メーカー</a><span class="hint" style="display:block;margin:-.45rem 0 .35rem;">配信開始前・休憩中の待機画面とカウントダウン</span></li>
+      <li><a href="https://uuhai0625.github.io/talk-theme-gacha/" target="_blank" rel="noopener" data-next="talk-theme-gacha" style="display:inline-flex;align-items:center;min-height:44px;">トークテーマガチャ</a><span class="hint" style="display:block;margin:-.45rem 0 .35rem;">雑談配信のお題を1枚ずつ引く</span></li>
+      <li><a href="https://uuhai0625.github.io/haishin-counter/" target="_blank" rel="noopener" data-next="haishin-counter" style="display:inline-flex;align-items:center;min-height:44px;">配信カウンターメーカー</a><span class="hint" style="display:block;margin:-.45rem 0 .35rem;">勝ち負け・ガチャの回数を数えて画面に出す</span></li>
+      <li><a href="https://uuhai0625.github.io/nagareru-telop/" target="_blank" rel="noopener" data-next="nagareru-telop" style="display:inline-flex;align-items:center;min-height:44px;">流れるテロップメーカー</a><span class="hint" style="display:block;margin:-.45rem 0 .35rem;">お知らせを横に流す帯</span></li>
+      <li><a href="https://uuhai0625.github.io/stream-clock/" target="_blank" rel="noopener" data-next="stream-clock" style="display:inline-flex;align-items:center;min-height:44px;">動くデザイン時計</a><span class="hint" style="display:block;margin:-.45rem 0 .35rem;">背景が透明の時計(作業配信に)</span></li>
+      <li><a href="https://uuhai0625.github.io/endroll-maker/" target="_blank" rel="noopener" data-next="endroll-maker" style="display:inline-flex;align-items:center;min-height:44px;">エンドロールメーカー</a><span class="hint" style="display:block;margin:-.45rem 0 .35rem;">配信の終わりに名前を下から流す</span></li>
+    </ol>
+  </section>
+
   
 
   <section class="card guide no-print" id="guide">
@@ -353,6 +366,7 @@
     (function () { window.dataLayer.push(arguments); })("event", name, params || {});
   }
   var $ = function (id) { return document.getElementById(id); };
+  document.addEventListener("click", function (e) { var a = e.target && e.target.closest ? e.target.closest("#next-steps a[data-next]") : null; if (a) track("next_tool_click", { target: a.getAttribute("data-next") }); });
 
   // 種類(「その他」は画像にラベルを出さない)
   var CATS = ["雑談", "ゲーム", "歌枠", "ASMR", "コラボ", "企画", "記念配信", "作業", "動画公開", "お知らせ", "その他"];
